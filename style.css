@@ -1,0 +1,1158 @@
+/* ==========================================================================
+   Quest Jurídico — Estilos Mobile-First (Estilo Carta de Jogo de Tabuleiro)
+   Sem dependências externas — 100% offline
+   ========================================================================== */
+
+:root {
+  /* Cores oficiais das áreas do jogo */
+  --cor-constitucional: #2e7d32;
+  --cor-civil: #1565c0;
+  --cor-penal: #c62828;
+  --cor-processual: #f9a825;
+  --cor-processual-texto: #1e1705;
+  --cor-trabalho: #ef6c00;
+  --cor-administrativo: #6a1b9a;
+  --cor-oab-azul: #1a237e;
+  --cor-oab-vermelho: #b71c1c;
+
+  /* Superfícies e tipografia (estética de mesa + carta impressa) */
+  --bg-mesa: #ede7dc;
+  --bg-mesa-claro: #f6f2ea;
+  --bg-carta: #fffdfa;
+  --bg-bloco: #f7f4ee;
+  --texto-principal: #1c2433;
+  --texto-secundario: #4b5565;
+  --texto-suave: #697486;
+  --borda-suave: rgba(28, 36, 51, 0.12);
+  --borda-forte: rgba(28, 36, 51, 0.22);
+
+  /* Sombras e raios */
+  --sombra-card: 0 10px 26px rgba(24, 30, 44, 0.1), 0 2px 6px rgba(24, 30, 44, 0.06);
+  --sombra-botao: 0 4px 10px rgba(24, 30, 44, 0.14);
+  --raio-lg: 20px;
+  --raio-md: 14px;
+  --raio-sm: 10px;
+
+  /* Tipografia do sistema (rápida e nítida offline) */
+  --fonte-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fonte-serif: Georgia, "Times New Roman", serif;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fonte-sans);
+  color: var(--texto-principal);
+  background:
+    radial-gradient(circle at top, var(--bg-mesa-claro) 0%, var(--bg-mesa) 75%);
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #1a237e;
+  outline-offset: 2px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Container principal (mobile-first, centralizado em telas maiores) */
+.app-shell {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px 14px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Cabeçalho do Aplicativo
+   ========================================================================== */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding: 12px 16px;
+  background: var(--bg-carta);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-md);
+  box-shadow: 0 4px 14px rgba(24, 30, 44, 0.06);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 175px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cor-oab-azul) 0%, #283593 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--fonte-serif);
+  font-size: 1.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--texto-principal);
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+.header-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 6px 11px;
+  background: var(--bg-bloco);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-sm);
+  flex-shrink: 0;
+}
+
+.status-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+}
+
+.header-status strong {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-principal);
+}
+
+/* ==========================================================================
+   Banner de Alerta (Baralho zerado / avisos)
+   ========================================================================== */
+.alerta-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #fff5f5;
+  border: 1px solid rgba(183, 28, 28, 0.32);
+  border-left: 5px solid var(--cor-oab-vermelho);
+  border-radius: var(--raio-md);
+  color: #691414;
+  box-shadow: 0 6px 16px rgba(183, 28, 28, 0.08);
+  animation: entrada-suave 0.22s ease-out;
+}
+
+.alerta-conteudo {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.alerta-conteudo strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+.alerta-conteudo p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.btn-icone {
+  background: transparent;
+  border: none;
+  font-size: 1.45rem;
+  line-height: 1;
+  padding: 2px 6px;
+  color: inherit;
+  border-radius: 6px;
+}
+
+.btn-icone:hover {
+  background: rgba(183, 28, 28, 0.1);
+}
+
+/* ==========================================================================
+   Tela Inicial — Painel de Controle
+   ========================================================================== */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tela-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: entrada-suave 0.24s ease-out;
+}
+
+.painel-secao {
+  background: var(--bg-carta);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-lg);
+  padding: 16px;
+  box-shadow: var(--sombra-card);
+}
+
+.secao-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.secao-titulo {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--texto-principal);
+}
+
+.secao-dica {
+  font-size: 0.76rem;
+  color: var(--texto-suave);
+}
+
+/* Grid das 6 áreas coloridas */
+.grid-areas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.btn-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 88px;
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--raio-md);
+  text-align: left;
+  color: #ffffff;
+  background-color: var(--area-cor, #333);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+    var(--sombra-botao);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-area:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-area:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Contraste escuro específico para Direito Processual (Amarelo/Ouro) */
+.btn-area.texto-escuro {
+  color: var(--cor-processual-texto);
+  border-color: rgba(30, 23, 5, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.14),
+    var(--sombra-botao);
+}
+
+.btn-area-cabecalho {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 6px;
+}
+
+.btn-area-sigla {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.btn-area-nome {
+  width: 100%;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.24;
+  overflow-wrap: break-word;
+}
+
+.contador-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(0, 0, 0, 0.24);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.btn-area.texto-escuro .contador-pill {
+  background: rgba(30, 23, 5, 0.14);
+  color: var(--cor-processual-texto);
+}
+
+/* Estado visual quando o baralho daquela área zerou (ainda clicável para exibir aviso) */
+.btn-area.esgotado,
+.btn-oab.esgotado {
+  opacity: 0.62;
+  filter: grayscale(0.45);
+}
+
+.btn-area.esgotado .contador-pill,
+.btn-oab.esgotado .contador-pill {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+/* Botão de destaque: Casa Especial OAB */
+.btn-oab {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  border: 2px solid var(--cor-oab-vermelho);
+  border-radius: var(--raio-md);
+  background: linear-gradient(135deg, var(--cor-oab-azul) 0%, #101754 72%, #24133a 100%);
+  color: #ffffff;
+  overflow: hidden;
+  text-align: left;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 20px rgba(26, 35, 126, 0.26);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-oab:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-oab:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-oab-faixa {
+  display: block;
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--cor-oab-vermelho) 0%, #e53935 50%, var(--cor-oab-vermelho) 100%);
+}
+
+.btn-oab-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding: 14px 16px;
+}
+
+.btn-oab-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 170px;
+  overflow-wrap: break-word;
+}
+
+.oab-selo-mini {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 7px;
+  margin-bottom: 3px;
+  border-radius: 4px;
+  background: var(--cor-oab-vermelho);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.btn-oab-titulo {
+  font-family: var(--fonte-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.btn-oab-sub {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.btn-oab-direita {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.contador-oab {
+  background: rgba(183, 28, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.btn-oab-seta {
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Dado Virtual Integrado
+   ========================================================================== */
+.dado-status {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-oab-azul);
+}
+
+.dado-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Face física do dado com grade 3x3 de pintas */
+.dado-face {
+  width: 72px;
+  height: 72px;
+  padding: 10px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff 0%, #f1ede4 100%);
+  border: 2px solid #d5cebf;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.09),
+    0 6px 14px rgba(24, 30, 44, 0.14);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #1c2433;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+/* Mapeamento das faces 1 a 6 */
+.dado-face.face-1 .p5 { opacity: 1; transform: scale(1.15); background: var(--cor-oab-vermelho); }
+.dado-face.face-2 .p1, .dado-face.face-2 .p9 { opacity: 1; transform: scale(1); }
+.dado-face.face-3 .p1, .dado-face.face-3 .p5, .dado-face.face-3 .p9 { opacity: 1; transform: scale(1); }
+.dado-face.face-4 .p1, .dado-face.face-4 .p3, .dado-face.face-4 .p7, .dado-face.face-4 .p9 { opacity: 1; transform: scale(1); }
+.dado-face.face-5 .p1, .dado-face.face-5 .p3, .dado-face.face-5 .p5, .dado-face.face-5 .p7, .dado-face.face-5 .p9 { opacity: 1; transform: scale(1); }
+.dado-face.face-6 .p1, .dado-face.face-6 .p3, .dado-face.face-6 .p4, .dado-face.face-6 .p6, .dado-face.face-6 .p7, .dado-face.face-6 .p9 { opacity: 1; transform: scale(1); }
+
+.dado-face.rolando {
+  animation: dado-rolar 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.dado-controles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dado-descricao {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   Botões Padrão
+   ========================================================================== */
+.btn-primario,
+.btn-secundario,
+.btn-perigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: var(--raio-sm);
+  font-weight: 700;
+  font-size: 0.94rem;
+  border: none;
+  transition: transform 0.12s ease, filter 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-primario {
+  background: var(--cor-oab-azul);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(26, 35, 126, 0.24);
+}
+
+.btn-primario:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-primario:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primario:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background: var(--bg-carta);
+  color: var(--texto-principal);
+  border: 1px solid var(--borda-forte);
+}
+
+.btn-secundario:hover {
+  background: var(--bg-bloco);
+}
+
+.btn-perigo {
+  background: var(--cor-oab-vermelho);
+  color: #ffffff;
+}
+
+.btn-perigo:hover {
+  filter: brightness(1.08);
+}
+
+.painel-rodape {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.btn-reset {
+  width: 100%;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   Tela 2 — Carta Sorteada (Estética de Carta Física de Jogo)
+   ========================================================================== */
+.tela-carta {
+  animation: carta-entrar 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carta-jogo {
+  background: var(--bg-carta);
+  border-radius: var(--raio-lg);
+  border: 2px solid var(--carta-cor, var(--cor-oab-azul));
+  box-shadow:
+    0 16px 36px rgba(24, 30, 44, 0.16),
+    0 0 0 4px var(--bg-carta),
+    0 0 0 5px rgba(28, 36, 51, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Destaque especial quando for carta da Casa OAB */
+.carta-jogo.carta-oab {
+  border-color: var(--cor-oab-azul);
+  box-shadow:
+    0 16px 38px rgba(26, 35, 126, 0.24),
+    0 0 0 4px var(--bg-carta),
+    0 0 0 6px var(--cor-oab-vermelho);
+}
+
+.carta-cabecalho {
+  background: var(--carta-cor, var(--cor-oab-azul));
+  color: #ffffff;
+  padding: 18px 18px 16px;
+  position: relative;
+}
+
+.carta-jogo.carta-oab .carta-cabecalho {
+  background: linear-gradient(135deg, var(--cor-oab-azul) 0%, #12185c 70%, #3b1024 100%);
+  border-bottom: 4px solid var(--cor-oab-vermelho);
+}
+
+/* Contraste escuro na carta de Direito Processual */
+.carta-cabecalho.texto-escuro {
+  color: var(--cor-processual-texto);
+}
+
+.carta-topo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.selo-oab {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--cor-oab-vermelho);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.carta-id {
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.22);
+  color: inherit;
+}
+
+.carta-cabecalho.texto-escuro .carta-id {
+  background: rgba(30, 23, 5, 0.13);
+}
+
+.carta-area {
+  margin: 0 0 11px;
+  font-family: var(--fonte-serif);
+  font-size: 1.32rem;
+  line-height: 1.2;
+}
+
+.carta-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.32;
+  overflow-wrap: break-word;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.carta-cabecalho.texto-escuro .meta-pill {
+  background: rgba(30, 23, 5, 0.1);
+  border-color: rgba(30, 23, 5, 0.18);
+}
+
+/* Corpo da carta */
+.carta-corpo {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.enunciado-bloco {
+  padding: 15px 16px;
+  background: var(--bg-bloco);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-md);
+}
+
+.carta-enunciado {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.58;
+  color: var(--texto-principal);
+  overflow-wrap: break-word;
+}
+
+/* Alternativas (questões OAB / múltipla escolha) */
+.alternativas-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bloco-rotulo {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-suave);
+}
+
+.lista-alternativas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alternativa-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--borda-forte);
+  background: #ffffff;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--texto-principal);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.alternativa-item:hover {
+  border-color: var(--cor-oab-azul);
+  background: #f5f7ff;
+}
+
+.alternativa-item.selecionada {
+  border-color: var(--cor-oab-azul);
+  background: #edf1ff;
+  box-shadow: inset 0 0 0 1px var(--cor-oab-azul);
+}
+
+.alternativa-letra {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--cor-oab-azul);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alternativa-texto {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   Cronômetro Integrado na Carta
+   ========================================================================== */
+.cronometro-box {
+  padding: 14px;
+  border-radius: var(--raio-md);
+  background: #faf8f4;
+  border: 1px solid var(--borda-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cronometro-box.alerta-critico {
+  border-color: rgba(198, 40, 40, 0.55);
+}
+
+.cronometro-box.tempo-esgotado {
+  background: #fff1f1;
+  border-color: var(--cor-oab-vermelho);
+  box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.18);
+  animation: pulso-alerta 0.9s ease-in-out infinite;
+}
+
+.cronometro-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+}
+
+.cronometro-opcoes {
+  display: inline-flex;
+  background: #e9e4da;
+  padding: 3px;
+  border-radius: 9px;
+  gap: 3px;
+}
+
+.btn-tempo {
+  border: none;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-tempo.ativo {
+  background: #ffffff;
+  color: var(--texto-principal);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.timer-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.55rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--texto-principal);
+}
+
+.cronometro-box.alerta-critico .timer-display,
+.cronometro-box.tempo-esgotado .timer-display {
+  color: var(--cor-oab-vermelho);
+}
+
+.timer-barra-trilha {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e5dfd3;
+  overflow: hidden;
+}
+
+.timer-barra-preenchimento {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--carta-cor, var(--cor-oab-azul));
+  transition: width 0.25s linear, background-color 0.2s ease;
+}
+
+.cronometro-box.alerta-critico .timer-barra-preenchimento,
+.cronometro-box.tempo-esgotado .timer-barra-preenchimento {
+  background: var(--cor-oab-vermelho);
+}
+
+.timer-alerta {
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--cor-oab-vermelho);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cronometro-controles {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.btn-timer-acao,
+.btn-timer-secundario {
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: 1px solid var(--borda-forte);
+}
+
+.btn-timer-acao {
+  background: var(--texto-principal);
+  color: #ffffff;
+  border-color: var(--texto-principal);
+}
+
+.btn-timer-acao:hover {
+  filter: brightness(1.12);
+}
+
+.btn-timer-secundario {
+  background: #ffffff;
+  color: var(--texto-secundario);
+}
+
+.btn-timer-secundario:hover {
+  background: var(--bg-bloco);
+}
+
+/* ==========================================================================
+   Bloco de Resposta e Fundamentação (Revelado ao clicar)
+   ========================================================================== */
+.resposta-box {
+  padding: 15px 16px;
+  border-radius: var(--raio-md);
+  background: #f1f8f2;
+  border: 1px solid rgba(46, 125, 50, 0.34);
+  border-left: 5px solid var(--cor-constitucional);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: entrada-suave 0.24s ease-out;
+}
+
+.resposta-rotulo {
+  margin: 0 0 4px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1f5c24;
+}
+
+.resposta-texto {
+  margin: 0;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+  overflow-wrap: break-word;
+}
+
+.fundamentacao-item {
+  padding-top: 10px;
+  border-top: 1px dashed rgba(46, 125, 50, 0.28);
+}
+
+.fundamentacao-texto {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* Ações no rodapé da carta */
+.carta-acoes {
+  padding: 0 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-revelar {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 0.98rem;
+}
+
+.btn-voltar {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Modal de Confirmação (Nova Partida)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(16, 21, 34, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: fade-in 0.16s ease-out;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-carta);
+  border-radius: var(--raio-lg);
+  padding: 22px 20px 18px;
+  border: 1px solid var(--borda-suave);
+  box-shadow: 0 22px 48px rgba(16, 21, 34, 0.28);
+}
+
+.modal-titulo {
+  margin: 0 0 8px;
+  font-family: var(--fonte-serif);
+  font-size: 1.2rem;
+}
+
+.modal-desc {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.modal-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Animações
+   ========================================================================== */
+@keyframes dado-rolar {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-14deg) scale(1.06); }
+  50% { transform: rotate(12deg) scale(0.96); }
+  75% { transform: rotate(-8deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes entrada-suave {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes carta-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulso-alerta {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.16); }
+  50% { box-shadow: 0 0 0 7px rgba(183, 28, 28, 0.34); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==========================================================================
+   Responsividade (Mobile-First -> Smartphones largos e Desktop)
+   ========================================================================== */
+@media (min-width: 380px) {
+  .grid-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn-area {
+    padding: 12px 12px 11px;
+  }
+
+  .btn-area-nome {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 460px) {
+  .btn-area {
+    padding: 14px 14px 12px;
+  }
+
+  .btn-area-nome {
+    font-size: 0.96rem;
+  }
+}
+
+@media (min-width: 540px) {
+  .app-shell {
+    padding: 24px 18px 40px;
+    gap: 18px;
+  }
+
+  .painel-secao {
+    padding: 20px;
+  }
+
+  .carta-cabecalho {
+    padding: 22px 22px 18px;
+  }
+
+  .carta-corpo {
+    padding: 22px;
+  }
+
+  .carta-acoes {
+    padding: 0 22px 22px;
+    flex-direction: row-reverse;
+  }
+
+  .btn-revelar,
+  .btn-voltar {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

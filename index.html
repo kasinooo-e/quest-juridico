@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplicativo companheiro de tabuleiro para o jogo jurídico Quest Jurídico — cartas, dado virtual, cronômetro e Casa Especial OAB." />
+  <meta name="theme-color" content="#1a237e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Quest Jurídico" />
+  <title>Quest Jurídico — Cartas de Tabuleiro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho fixo do aplicativo -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18" />
+            <path d="M5 7h14" />
+            <path d="M7 7l-3 7h6l-3-7z" />
+            <path d="M17 7l-3 7h6l-3-7z" />
+            <path d="M8 21h8" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Quest Jurídico</h1>
+          <p class="brand-subtitle">Cartas &amp; Dado de Tabuleiro</p>
+        </div>
+      </div>
+
+      <div class="header-status" aria-live="polite" title="Cartas restantes no baralho total">
+        <span class="status-label">Baralho</span>
+        <strong id="contador-total">900/900</strong>
+      </div>
+    </header>
+
+    <!-- Banner de aviso (ex.: quando o baralho de uma área zerar) -->
+    <div id="alerta-baralho" class="alerta-banner oculto" role="alert" aria-live="assertive">
+      <div class="alerta-conteudo">
+        <strong id="alerta-titulo">Baralho esgotado</strong>
+        <p id="alerta-mensagem"></p>
+      </div>
+      <button type="button" id="btn-fechar-alerta" class="btn-icone" aria-label="Fechar aviso">
+        &times;
+      </button>
+    </div>
+
+    <main class="app-main">
+      <!-- ================================================================
+           TELA 1: PAINEL DE CONTROLE (TELA INICIAL)
+           ================================================================ -->
+      <section id="tela-painel" class="tela-painel" aria-label="Painel de controle da partida">
+        <!-- Seção de sorteio por áreas -->
+        <section class="painel-secao" aria-labelledby="titulo-areas">
+          <div class="secao-topo">
+            <h2 id="titulo-areas" class="secao-titulo">Sortear Carta por Área</h2>
+            <span class="secao-dica">Toque na cor da casa</span>
+          </div>
+
+          <!-- 6 botões coloridos gerados dinamicamente por app.js -->
+          <div id="grid-areas" class="grid-areas"></div>
+
+          <!-- Botão de destaque: Casa Especial OAB -->
+          <button type="button" id="btn-casa-oab" class="btn-oab">
+            <span class="btn-oab-faixa" aria-hidden="true"></span>
+            <span class="btn-oab-conteudo">
+              <span class="btn-oab-esquerda">
+                <span class="oab-selo-mini">CASA ESPECIAL</span>
+                <span class="btn-oab-titulo">Casa OAB</span>
+                <span class="btn-oab-sub">Múltipla escolha de qualquer área</span>
+              </span>
+              <span class="btn-oab-direita">
+                <span id="contador-oab" class="contador-pill contador-oab">0/0</span>
+                <span class="btn-oab-seta" aria-hidden="true">&#8250;</span>
+              </span>
+            </span>
+          </button>
+        </section>
+
+        <!-- Seção do Dado Virtual -->
+        <section class="painel-secao dado-card" aria-labelledby="titulo-dado">
+          <div class="secao-topo">
+            <h2 id="titulo-dado" class="secao-titulo">Dado Virtual</h2>
+            <span id="dado-resultado" class="dado-status" aria-live="polite">Pronto para rolar</span>
+          </div>
+
+          <div class="dado-area">
+            <div id="dado-face" class="dado-face face-1" aria-label="Face atual do dado: 1" role="img">
+              <span class="pip p1"></span>
+              <span class="pip p2"></span>
+              <span class="pip p3"></span>
+              <span class="pip p4"></span>
+              <span class="pip p5"></span>
+              <span class="pip p6"></span>
+              <span class="pip p7"></span>
+              <span class="pip p8"></span>
+              <span class="pip p9"></span>
+            </div>
+
+            <div class="dado-controles">
+              <p class="dado-descricao">Role de 1 a 6 para avançar no tabuleiro.</p>
+              <button type="button" id="btn-rolar-dado" class="btn-primario btn-dado">
+                Rolar Dado
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Controle de partida -->
+        <section class="painel-rodape" aria-label="Opções da partida">
+          <button type="button" id="btn-nova-partida" class="btn-secundario btn-reset">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Nova Partida</span>
+          </button>
+        </section>
+      </section>
+
+      <!-- ================================================================
+           TELA 2: EXIBIÇÃO DA CARTA SORTEADA
+           ================================================================ -->
+      <section id="tela-carta" class="tela-carta oculto" aria-label="Carta sorteada">
+        <article id="carta-elemento" class="carta-jogo">
+          <!-- Cabeçalho colorido com a cor da área ou selo OAB -->
+          <header id="carta-cabecalho" class="carta-cabecalho">
+            <div class="carta-topo-linha">
+              <span id="carta-selo-oab" class="selo-oab oculto">EXAME OAB</span>
+              <span id="carta-id" class="carta-id">CONST-001</span>
+            </div>
+
+            <h2 id="carta-area" class="carta-area">Direito Constitucional</h2>
+
+            <div class="carta-meta">
+              <span id="carta-subtema" class="meta-pill">Subtema</span>
+              <span id="carta-dificuldade" class="meta-pill">Médio</span>
+              <span id="carta-tipo" class="meta-pill">Caso Prático</span>
+            </div>
+          </header>
+
+          <!-- Corpo interno da carta -->
+          <div class="carta-corpo">
+            <!-- Enunciado -->
+            <div class="enunciado-bloco">
+              <p id="carta-enunciado" class="carta-enunciado"></p>
+            </div>
+
+            <!-- Alternativas (exibidas apenas quando houver alternativas) -->
+            <div id="carta-alternativas-bloco" class="alternativas-bloco oculto">
+              <h3 class="bloco-rotulo">Alternativas</h3>
+              <ul id="carta-alternativas" class="lista-alternativas"></ul>
+            </div>
+
+            <!-- Cronômetro integrado na carta -->
+            <section id="carta-cronometro" class="cronometro-box" aria-label="Cronômetro da rodada">
+              <div class="cronometro-topo">
+                <div class="cronometro-opcoes" role="group" aria-label="Tempo do cronômetro">
+                  <button type="button" class="btn-tempo" data-segundos="30">30s</button>
+                  <button type="button" class="btn-tempo ativo" data-segundos="45">45s</button>
+                  <button type="button" class="btn-tempo" data-segundos="60">60s</button>
+                </div>
+
+                <div id="timer-display" class="timer-display" aria-live="off">00:45</div>
+              </div>
+
+              <div class="timer-barra-trilha" aria-hidden="true">
+                <div id="timer-barra" class="timer-barra-preenchimento"></div>
+              </div>
+
+              <div id="timer-alerta" class="timer-alerta oculto" role="alert" aria-live="assertive">
+                Tempo esgotado! Hora de encerrar a resposta.
+              </div>
+
+              <div class="cronometro-controles">
+                <button type="button" id="btn-timer-toggle" class="btn-timer-acao">
+                  Iniciar
+                </button>
+                <button type="button" id="btn-timer-reset" class="btn-timer-secundario">
+                  Reiniciar
+                </button>
+              </div>
+            </section>
+
+            <!-- Bloco de gabarito (oculto até clicar em "Revelar Resposta") -->
+            <section id="carta-resposta-box" class="resposta-box oculto" aria-live="polite">
+              <div class="resposta-item">
+                <h3 class="resposta-rotulo">Gabarito</h3>
+                <p id="carta-resposta" class="resposta-texto"></p>
+              </div>
+              <div class="resposta-item fundamentacao-item">
+                <h3 class="resposta-rotulo">Fundamentação Legal</h3>
+                <p id="carta-fundamentacao" class="fundamentacao-texto"></p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Ações do rodapé da carta -->
+          <footer class="carta-acoes">
+            <button type="button" id="btn-revelar" class="btn-primario btn-revelar">
+              Revelar Resposta
+            </button>
+            <button type="button" id="btn-voltar" class="btn-secundario btn-voltar">
+              Voltar ao Painel
+            </button>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de confirmação para Nova Partida -->
+  <div id="modal-confirmacao" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-desc">
+    <div class="modal-card">
+      <h2 id="modal-titulo" class="modal-titulo">Iniciar Nova Partida?</h2>
+      <p id="modal-desc" class="modal-desc">
+        Todas as cartas já sorteadas serão embaralhadas novamente no baralho. Deseja limpar o histórico da partida atual?
+      </p>
+      <div class="modal-acoes">
+        <button type="button" id="btn-cancelar-reset" class="btn-secundario">Cancelar</button>
+        <button type="button" id="btn-confirmar-reset" class="btn-perigo">Sim, Nova Partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts carregados na ordem correta (funciona offline via file://) -->
+  <script src="perguntas.js"></script>
+  <script src="sorteio.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Registro seguro do Service Worker para instalação PWA (HTTPS ou localhost) -->
+  <script>
+    if (
+      "serviceWorker" in navigator &&
+      (window.location.protocol === "https:" ||
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1")
+    ) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js").catch(function (erro) {
+          console.warn("Não foi possível registrar o Service Worker:", erro);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
